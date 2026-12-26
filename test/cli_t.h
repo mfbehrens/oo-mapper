@@ -39,17 +39,17 @@ private slots:
 	void testExportPng();
 	void testExportFullMapFlag();
 
-	void testConvertMissingInput();
-	void testConvertMissingOutput();
-	void testConvertInvalidInput();
-	void testConvertOmapToXmap();
-	void testConvertXmapToOmap();
-	void testConvertOmapToOcd();
-	void testConvertWithFormatId();
+	void testSaveAsMissingInput();
+	void testSaveAsMissingOutput();
+	void testSaveAsInvalidInput();
+	void testSaveAsOmapToXmap();
+	void testSaveAsXmapToOmap();
+	void testSaveAsOmapToOcd();
+	void testSaveAsWithFormatId();
 	void testExportFormatIdOverridesExtension();
-	void testConvertFormatIdOverridesExtension();
+	void testSaveAsFormatIdOverridesExtension();
 	void testExportRejectsNativeFormatId();
-	void testConvertRejectsUnknownFormatId();
+	void testSaveAsRejectsUnknownFormatId();
 };
 
 #endif

@@ -170,25 +170,25 @@ void CliTest::testExportFullMapFlag()
 }
 
 
-void CliTest::testConvertMissingInput()
+void CliTest::testSaveAsMissingInput()
 {
-	QCOMPARE(execCliFrom({"mapper", "--cli", "convert", "-o", "out.omap"}), 1);
+	QCOMPARE(execCliFrom({"mapper", "--cli", "save-as", "-o", "out.omap"}), 1);
 }
 
 
-void CliTest::testConvertMissingOutput()
+void CliTest::testSaveAsMissingOutput()
 {
-	QCOMPARE(execCliFrom({"mapper", "--cli", "convert", "-i", "in.omap"}), 1);
+	QCOMPARE(execCliFrom({"mapper", "--cli", "save-as", "-i", "in.omap"}), 1);
 }
 
 
-void CliTest::testConvertInvalidInput()
+void CliTest::testSaveAsInvalidInput()
 {
-	QCOMPARE(execCliFrom({"mapper", "--cli", "convert", "-i", "nonexistent.omap", "-o", "out.omap"}), 1);
+	QCOMPARE(execCliFrom({"mapper", "--cli", "save-as", "-i", "nonexistent.omap", "-o", "out.omap"}), 1);
 }
 
 
-void CliTest::testConvertOmapToXmap()
+void CliTest::testSaveAsOmapToXmap()
 {
 	QTemporaryDir temp_dir;
 	QVERIFY(temp_dir.isValid());
@@ -201,7 +201,7 @@ void CliTest::testConvertOmapToXmap()
 	auto output_bytes = output.toLocal8Bit();
 
 	int result = execCliFrom({
-		"mapper", "--cli", "convert",
+		"mapper", "--cli", "save-as",
 		"-i", input_bytes.constData(),
 		"-o", output_bytes.constData()
 	});
@@ -211,7 +211,7 @@ void CliTest::testConvertOmapToXmap()
 }
 
 
-void CliTest::testConvertXmapToOmap()
+void CliTest::testSaveAsXmapToOmap()
 {
 	QTemporaryDir temp_dir;
 	QVERIFY(temp_dir.isValid());
@@ -226,7 +226,7 @@ void CliTest::testConvertXmapToOmap()
 	auto omap_bytes = omap.toLocal8Bit();
 
 	int r1 = execCliFrom({
-		"mapper", "--cli", "convert",
+		"mapper", "--cli", "save-as",
 		"-i", input_bytes.constData(),
 		"-o", xmap_bytes.constData()
 	});
@@ -234,7 +234,7 @@ void CliTest::testConvertXmapToOmap()
 	QVERIFY(QFile::exists(xmap));
 
 	int r2 = execCliFrom({
-		"mapper", "--cli", "convert",
+		"mapper", "--cli", "save-as",
 		"-i", xmap_bytes.constData(),
 		"-o", omap_bytes.constData()
 	});
@@ -244,7 +244,7 @@ void CliTest::testConvertXmapToOmap()
 }
 
 
-void CliTest::testConvertOmapToOcd()
+void CliTest::testSaveAsOmapToOcd()
 {
 	QTemporaryDir temp_dir;
 	QVERIFY(temp_dir.isValid());
@@ -257,7 +257,7 @@ void CliTest::testConvertOmapToOcd()
 	auto output_bytes = output.toLocal8Bit();
 
 	int result = execCliFrom({
-		"mapper", "--cli", "convert",
+		"mapper", "--cli", "save-as",
 		"-i", input_bytes.constData(),
 		"-o", output_bytes.constData()
 	});
@@ -267,7 +267,7 @@ void CliTest::testConvertOmapToOcd()
 }
 
 
-void CliTest::testConvertWithFormatId()
+void CliTest::testSaveAsWithFormatId()
 {
 	QTemporaryDir temp_dir;
 	QVERIFY(temp_dir.isValid());
@@ -280,7 +280,7 @@ void CliTest::testConvertWithFormatId()
 	auto output_bytes = output.toLocal8Bit();
 
 	int result = execCliFrom({
-		"mapper", "--cli", "convert",
+		"mapper", "--cli", "save-as",
 		"-i", input_bytes.constData(),
 		"-o", output_bytes.constData(),
 		"--output-format", "XML"
@@ -317,7 +317,7 @@ void CliTest::testExportFormatIdOverridesExtension()
 }
 
 
-void CliTest::testConvertFormatIdOverridesExtension()
+void CliTest::testSaveAsFormatIdOverridesExtension()
 {
 	QTemporaryDir temp_dir;
 	QVERIFY(temp_dir.isValid());
@@ -331,7 +331,7 @@ void CliTest::testConvertFormatIdOverridesExtension()
 	auto output_bytes = output.toLocal8Bit();
 
 	int result = execCliFrom({
-		"mapper", "--cli", "convert",
+		"mapper", "--cli", "save-as",
 		"-i", input_bytes.constData(),
 		"-o", output_bytes.constData(),
 		"--output-format", "XML"
@@ -364,7 +364,7 @@ void CliTest::testExportRejectsNativeFormatId()
 }
 
 
-void CliTest::testConvertRejectsUnknownFormatId()
+void CliTest::testSaveAsRejectsUnknownFormatId()
 {
 	QTemporaryDir temp_dir;
 	QVERIFY(temp_dir.isValid());
@@ -377,7 +377,7 @@ void CliTest::testConvertRejectsUnknownFormatId()
 	auto output_bytes = output.toLocal8Bit();
 
 	int result = execCliFrom({
-		"mapper", "--cli", "convert",
+		"mapper", "--cli", "save-as",
 		"-i", input_bytes.constData(),
 		"-o", output_bytes.constData(),
 		"--output-format", "nonexistingformat"
